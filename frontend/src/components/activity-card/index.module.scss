@@ -1,0 +1,15 @@
+@use '@/styles/variables.scss' as *;
+.card { display: flex; gap: 20rpx; padding: 22rpx; background: #fff; border-radius: 20rpx; margin-bottom: 18rpx; box-shadow: 0 6rpx 24rpx rgba(24, 73, 56, .06); }
+.cover { flex: 0 0 132rpx; height: 132rpx; display: flex; align-items: center; justify-content: center; border-radius: 16rpx; color: #fff; font-size: 25rpx; font-weight: 600; }
+.coverLECTURE { background: linear-gradient(135deg, #4d8f7d, #79bca5); }
+.coverTRAINING { background: linear-gradient(135deg, #5877b8, #84a5df); }
+.coverVOLUNTEER { background: linear-gradient(135deg, #d0805b, #edb17a); }
+.coverCLUB { background: linear-gradient(135deg, #956cb2, #c193dc); }
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.titleRow, .bottom { display: flex; justify-content: space-between; align-items: center; gap: 10rpx; }
+.title { color: $color-text-primary; font-size: 30rpx; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status { flex-shrink: 0; font-size: 21rpx; color: #55736b; background: #eaf4f0; padding: 4rpx 10rpx; border-radius: 8rpx; }
+.meta { color: $color-text-tertiary; font-size: 23rpx; line-height: 1.5; }
+.available { color: #26745e; font-size: 23rpx; font-weight: 500; }
+.full { color: #b66a45; font-size: 23rpx; }
+.arrow { color: #9aafa8; font-size: 36rpx; }

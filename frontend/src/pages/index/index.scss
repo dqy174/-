@@ -1,0 +1,19 @@
+@use '@/styles/variables.scss' as *;
+@use '@/styles/page.scss';
+.activity-page { padding-bottom: 140rpx; }
+.hero { margin: -24rpx -24rpx 20rpx; padding: 54rpx 34rpx 46rpx; background: linear-gradient(135deg, #285c4d, #68a992); color: #fff; border-radius: 0 0 34rpx 34rpx; }
+.hero-eyebrow { display: block; font-size: 22rpx; opacity: .75; letter-spacing: 3rpx; }
+.hero-title { display: block; margin-top: 8rpx; font-size: 54rpx; font-weight: 700; letter-spacing: 6rpx; }
+.hero-desc { display: block; margin-top: 12rpx; font-size: 25rpx; opacity: .9; }
+.identity-bar, .quick-links { display: flex; justify-content: space-between; align-items: center; padding: 16rpx 4rpx; color: #547168; font-size: 23rpx; }
+.identity-link { color: #2f7d68; }
+.filter-label { display: block; margin: 12rpx 0; color: #37574d; font-size: 25rpx; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 14rpx; }
+.chip { padding: 12rpx 22rpx; background: #fff; color: #6f8880; font-size: 24rpx; border: 1rpx solid #e4eee9; border-radius: 30rpx; }
+.chip.active { color: #fff; background: #2f7d68; border-color: #2f7d68; }
+.quick-links { margin-top: 10rpx; border-top: 1rpx solid #e4eee9; }
+.quick-links Text:last-child { color: #2f7d68; }
+.list { margin-top: 10rpx; }
+.more { display: block; padding: 24rpx 0; text-align: center; color: #9aafa8; font-size: 23rpx; }
+.float-button { position: fixed; right: 24rpx; bottom: 34rpx; padding: 0 32rpx; line-height: 78rpx; color: #fff; background: #2f7d68; border-radius: 40rpx; font-size: 26rpx; box-shadow: 0 8rpx 20rpx rgba(47,125,104,.25); }
+.float-button::after { border: none; }

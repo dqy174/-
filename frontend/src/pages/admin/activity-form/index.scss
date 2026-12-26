@@ -1,0 +1,5 @@
+@use '@/styles/page.scss';
+.admin-mode { padding:20rpx 24rpx; margin-bottom:20rpx; background:#eaf5f0; border-left:6rpx solid #2f7d68; border-radius:12rpx; }
+.admin-mode-title { display:block; color:#245c4d; font-size:28rpx; font-weight:700; }
+.admin-mode-desc { display:block; margin-top:6rpx; color:#698078; font-size:23rpx; }
+.form-page { padding-bottom:48rpx; }.hint { display:block; padding:18rpx; margin-bottom:18rpx; color:#698078; background:#eaf5f0; border-radius:12rpx; font-size:23rpx; line-height:1.6; }.label { display:block; margin:22rpx 4rpx 10rpx; color:#38574d; font-size:25rpx; font-weight:600; }.input,.textarea { box-sizing:border-box; width:100%; padding:19rpx; background:#fff; color:#344d44; border-radius:12rpx; font-size:27rpx; }.picker { display:flex; justify-content:space-between; }.textarea { height:200rpx; line-height:1.6; }.submit { margin-top:36rpx; }

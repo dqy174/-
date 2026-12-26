@@ -1,0 +1,7 @@
+@use '@/styles/variables.scss' as *;
+
+.wrap { min-height: 360rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48rpx; }
+.icon { width: 80rpx; height: 80rpx; line-height: 72rpx; text-align: center; border-radius: 40rpx; background: #e8f3ef; color: #2f7d68; font-size: 42rpx; margin-bottom: 20rpx; }
+.text { color: $color-text-tertiary; font-size: $font-size-md; }
+.retry { margin-top: 26rpx; background: #2f7d68; color: #fff; font-size: 26rpx; line-height: 64rpx; border-radius: 32rpx; }
+.retry::after { border: none; }

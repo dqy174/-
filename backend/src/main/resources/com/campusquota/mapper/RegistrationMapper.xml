@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campusquota.mapper.RegistrationMapper">
+    <resultMap id="RegistrationListItemMap" type="com.campusquota.pojo.RegistrationListItemVO">
+        <id property="registrationId" column="registration_id"/>
+        <result property="registrationStatus" column="registration_status"/>
+        <result property="waitlistNo" column="waitlist_no"/>
+        <result property="signedUpAt" column="signed_up_at"/>
+        <association property="activity" javaType="com.campusquota.pojo.ActivitySummaryVO">
+            <id property="id" column="activity_id"/><result property="title" column="activity_title"/>
+            <result property="startTime" column="activity_start_time"/><result property="location" column="activity_location"/><result property="status" column="activity_status"/>
+        </association>
+    </resultMap>
+    <select id="selectMyRegistrations" resultMap="RegistrationListItemMap">
+        SELECT r.id registration_id,r.status registration_status,r.waitlist_no,r.signed_up_at,a.id activity_id,a.title activity_title,a.start_time activity_start_time,a.location activity_location,a.status activity_status
+        FROM cq_registration r INNER JOIN cq_activity a ON a.id=r.activity_id
+        WHERE r.student_id=#{userId}<if test="status != null and status != ''"> AND r.status=#{status}</if>
+        ORDER BY r.signed_up_at DESC,r.id DESC
+    </select>
+    <select id="selectFirstWaitlistedForUpdate" resultType="com.campusquota.pojo.Registration">
+        SELECT * FROM cq_registration WHERE activity_id=#{activityId} AND status='WAITLISTED' ORDER BY waitlist_no ASC,signed_up_at ASC,id ASC LIMIT 1 FOR UPDATE
+    </select>
+    <update id="promoteWaitlisted">
+        UPDATE cq_registration
+        SET status='SIGNED_UP',waitlist_no=NULL,promoted_at=#{promotedAt}
+        WHERE id=#{id} AND status='WAITLISTED'
+    </update>
+    <select id="selectByIdForUpdate" resultType="com.campusquota.pojo.Registration">
+        SELECT * FROM cq_registration WHERE id=#{id} FOR UPDATE
+    </select>
+    <update id="decrementWaitlistNumbers">
+        UPDATE cq_registration SET waitlist_no=waitlist_no-1
+        WHERE activity_id=#{activityId} AND status='WAITLISTED' AND waitlist_no&gt;#{removedWaitlistNo}
+    </update>
+    <select id="selectAdminRegistrations" resultType="com.campusquota.vo.AdminRegistrationVO">
+        SELECT r.id registration_id,u.student_id,u.name student_name,r.status,r.waitlist_no,r.signed_up_at,r.checked_in_at
+        FROM cq_registration r INNER JOIN cq_user u ON u.id=r.student_id
+        WHERE r.activity_id=#{activityId}<if test="status != null and status != ''"> AND r.status=#{status}</if>
+        ORDER BY CASE WHEN r.status IN ('SIGNED_UP','CHECKED_IN') THEN 0 WHEN r.status='WAITLISTED' THEN 1 ELSE 2 END,CASE WHEN r.status='WAITLISTED' THEN r.waitlist_no ELSE 0 END,r.signed_up_at ASC,r.id ASC
+    </select>
+</mapper>

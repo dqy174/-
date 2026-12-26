@@ -1,0 +1,26 @@
+# Backend build output
+backend/target/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.swc/
+
+# Local IDE and workspace files
+.idea/
+.vscode/
+.pai/
+*.iml
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/src/main/resources/application.yml
+backend/src/main/resources/application-*.yml
+!backend/src/main/resources/application.yml.example
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

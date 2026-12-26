@@ -1,0 +1,9 @@
+@use '@/styles/variables.scss' as *;
+
+.page { min-height: 100vh; box-sizing: border-box; padding: 24rpx; background: #f5f8f6; }
+.section-title { display: block; margin: 16rpx 0; color: #23463a; font-size: 34rpx; font-weight: 700; }
+.action-button { background: #2f7d68; color: #fff; border-radius: 14rpx; font-size: 29rpx; font-weight: 600; }
+.action-button::after { border: none; }
+.action-button[disabled] { color: #fff; background: #b8cbc4; }
+.outline-button { color: #2f7d68; background: #fff; border: 1rpx solid #8fc4b2; border-radius: 14rpx; font-size: 28rpx; }
+.outline-button::after { border: none; }

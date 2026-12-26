@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: campus-quota
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:campus_quota}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:campus_quota}
+    password: ${DB_PASSWORD:campus_quota}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+      database: ${REDIS_DATABASE:0}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:2s}
+      timeout: ${REDIS_TIMEOUT:2s}
+
+campus-quota:
+  redis:
+    key-prefix: ${REDIS_KEY_PREFIX:campus-quota:}
+    lock-ttl-seconds: ${REDIS_LOCK_TTL_SECONDS:15}
+    result-ttl-seconds: ${REDIS_RESULT_TTL_SECONDS:120}
+  rocketmq:
+    enabled: ${ROCKETMQ_ENABLED:false}
+    name-server: ${ROCKETMQ_NAME_SERVER:}
+    access-key: ${ROCKETMQ_ACCESS_KEY:}
+    secret-key: ${ROCKETMQ_SECRET_KEY:}
+    topic: ${ROCKETMQ_TOPIC:CAMPUS_QUOTA_EVENTS}
+    consumer-group: ${ROCKETMQ_CONSUMER_GROUP:campus-quota-events-consumer}
+    scan-delay-ms: ${ROCKETMQ_SCAN_DELAY_MS:5000}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl

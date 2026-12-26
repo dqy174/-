@@ -1,0 +1,9 @@
+@use '@/styles/page.scss';
+.notice-card { margin-bottom:18rpx; padding:26rpx; background:#fff; border-radius:18rpx; box-shadow:0 6rpx 22rpx rgba(24,73,56,.05); }
+.notice-card.read { opacity:.68; }
+.notice-head { display:flex; align-items:center; justify-content:space-between; }
+.notice-title { color:#294139; font-size:30rpx; font-weight:600; }
+.dot { width:13rpx; height:13rpx; border-radius:50%; background:#e17d55; }
+.content { display:block; margin-top:15rpx; color:#60766e; font-size:26rpx; line-height:1.65; }
+.time { display:block; margin-top:18rpx; color:#9aafa8; font-size:22rpx; }
+.detail-link { display:block; margin-top:16rpx; color:#2f7d68; font-size:24rpx; }
